@@ -1,3 +1,16 @@
+# Features summary table
+
+| Feature name | 32-bit | 64-bit |
+| --- | --- | --- |
+| Boot Services | + | + |
+| Runtime Services | + | + |
+| SMM services | - | + |
+| PEI Services | + | - |
+| Protocols | + | + |
+| GUIDS | + | + | 
+| Loader | - | + |
+| Dependency graph | - | + |
+
 ## Identify available Boot Services automatically
 
 Annotate Boot Services calls in assembly code automatically
