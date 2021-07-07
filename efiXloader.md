@@ -1,7 +1,3 @@
-# efiXloader
-
-## Description
-
 `efiXloader` is an IDA Pro loader module, responsible for processing UEFI drivers within single IDA Pro instance.
 
 ![loader_1.gif](https://github.com/binarly-io/efiXplorer/blob/master/pics/loader_1.gif)
