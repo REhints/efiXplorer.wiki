@@ -28,36 +28,7 @@ All `efiXplorer` analysis capabilities can be applied to the whole UEFI firmware
 
 ![loader_5.gif](https://github.com/binarly-io/efiXplorer/blob/master/pics/loader_5.gif)
 
-## Compilation
-
-### Manually
-
-The common steps are next.
-
-```bash
-git clone git@github.com:binarly-io/efiXplorer.git
-cd efiXplorer/efiXloader
-mkdir build
-cd build
-cmake .. -DIdaSdk_ROOT_DIR="/path/to/idasdk"
-cmake --build . --config Release
-```
-
-### With build script
-
-Build:
-
-```bash
-./build.py build-loader "/path/to/idasdk"
-```
-
-Build and install:
-
-```bash
-./build.py build-loader "/path/to/idasdk" --copy "/path/to/loaders"
-```
-
 ## Limitations
 
-- supports only `x64` UEFI drivers
-- only works on Windows
+- only `x64` UEFI drivers is supported
+- only Windows operating system is supported

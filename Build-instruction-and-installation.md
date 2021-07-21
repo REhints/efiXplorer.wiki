@@ -22,18 +22,17 @@ Example of build process:
 
 ## Compilation with cmake
 
-```
+### efiXplorer
+
+```bash
+cd efiXplorer
 mkdir build
 cd build
 cmake .. -DIdaSdk_ROOT_DIR="/path/to/idasdk"
 cmake --build . --config Release
 ```
 
-## efiXloader compilation and installation
-
-### Manually
-
-The common steps are next.
+### efiXloader
 
 ```bash
 cd efiXloader
@@ -43,20 +42,14 @@ cmake .. -DIdaSdk_ROOT_DIR="/path/to/idasdk"
 cmake --build . --config Release
 ```
 
-### With build script
+## Installation
 
-```bash
-./build.py build-loader "/path/to/idasdk"
-```
-
-# Installation
-
-## efiXplorer
+### efiXplorer
 
 Copy compiled binaries of `efiXplorer` plugin and `guids` directory to `<IDA_DIR>/plugins`. Enjoy!
 
 You can also use the `--copy` option in the build script.
 
-## efiXloader
+### efiXloader
 
 Copy `builds/efiXloader64.dll` to `<IDA_DIR>/loaders`.
