@@ -48,12 +48,6 @@ cmake --build . --config Release
 
 Copy compiled binaries of `efiXplorer` plugin and `guids` directory to `<IDA_DIR>/plugins`. Enjoy!
 
-<<<<<<< HEAD
 ## efiXloader
-=======
-You can also use the `--copy` option in the build script.
-
-### efiXloader
->>>>>>> 78e08a633c730326ff6245b034077fb7c8ccf0d2
 
 Copy `builds/efiXloader64.dll` to `<IDA_DIR>/loaders`.
