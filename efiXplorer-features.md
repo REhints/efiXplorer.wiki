@@ -7,83 +7,62 @@
 | SMM services | - | + |
 | PEI Services | + | - |
 | Protocols | + | + |
-| GUIDS | + | + | 
+| GUIDS | + | + |
+| Applying types for local variables | + | + |
+| Vulnerabilities scanner | + | + |
+| Report in JSON format | + | + |
 | Loader | - | + |
 | Dependency graph | - | + |
 
 ## Identify available Boot Services automatically
 
-Annotate Boot Services calls in assembly code automatically
+Annotate Boot Services calls in assembly code automatically:
 
-![bs](https://github.com/binarly-io/efiXplorer/blob/master/pics/loader_2.gif)
+![efiXplorer_bs.gif](img/efiXplorer_bs.gif)
 
 ## Identify available Runtime Services automatically
 
-Annotate Runtime Services calls in assembly code automatically
+Annotate Runtime Services calls in assembly code automatically:
 
-![rt](https://github.com/binarly-io/efiXplorer/blob/master/pics/efiXplorer_new_3.gif)
+![efiXplorer_rt.gif](img/efiXplorer_rt.gif)
 
 ## Identify available SMM services automatically
 
-Annotate SMM Services calls in assembly code automatically
+Annotate SMM Services calls in assembly code automatically:
 
-![efiXplorer_new_6](https://github.com/binarly-io/efiXplorer/blob/master/pics/efXplorer_new_6.gif)
+![efiXplorer_smst.gif](img/efiXplorer_smst.gif)
 
 ## Identify available PEI services automatically
 
-Annotate PEI Services calls in assembly code automatically
+Annotate PEI Services calls in assembly code automatically:
 
-![efiXplorer_new_6](https://github.com/binarly-io/efiXplorer/blob/master/pics/efXplorer_new_7.gif)
-
+![efiXplorer_pei.gif](img/efiXplorer_pei.gif)
 
 ## Identify available EFI Protocols automatically
 
-* Build the list of EFI Protocols firmware consumes and installs
+Build the list of EFI Protocols firmware consumes and installs:
 
-![protocols](https://github.com/binarly-io/efiXplorer/blob/master/pics/efiXplorer_new_4.gif)
+![efiXplorer_protocols.gif](img/efiXplorer_protocols.gif)
 
-## Identify known EFI GUID's
+## Identify known EFI GUIDs
 
-* Build the list of identified EFI GUID's (including protocol names for known GUIDS)
+Build the list of identified EFI GUIDs (including protocol names for known GUIDS):
 
-![guids](https://github.com/binarly-io/efiXplorer/blob/master/pics/efiXplorer_new_5.gif)
+![efiXplorer_guids.gif](img/efiXplorer_guids.gif)
 
-# efiXloader Key features
+## Applying types for protocols interfaces
 
-* `efiXloader` is an IDA Pro loader module, responsible for processing UEFI drivers within single IDA Pro instance.
+This feature works only in conjunction with a HexRays decompiler. If you don't have a HexRays decompiler, build `efiXplorer` without `hexrays_sdk`.
 
-![loader_1.gif](https://github.com/binarly-io/efiXplorer/blob/master/pics/loader_1.gif)
+## Vulnerabilities scanner
 
-## UEFI drivers entry points identification
+`efiXplorer` scans drivers for the following types of vulnerabilities:
 
-* During UEFI drivers analysis `efiXloader` identifies each driver's entry.
+* SMM callouts
+* OOB Write via wrong `GetVariable` usage (in PEI, DXE and SMM drivers)
 
-![loader_2.gif](https://github.com/binarly-io/efiXplorer/blob/master/pics/loader_6.gif)
+At the end of the analysis, a chooser is displayed with the suspected vulnerabilities.
 
-## Navigation between different UEFI drivers
+## Report in JSON format
 
-* Each UEFI driver is accessible within single IDA Pro instance for reverse-engineering.
-
-![loader_3.gif](https://github.com/binarly-io/efiXplorer/blob/master/pics/loader_3.gif)
-
-## UEFI drivers extraction
-
-* All processed UEFI drivers are dropped into prepared folder.
-
-![loader_4.gif](https://github.com/binarly-io/efiXplorer/blob/master/pics/loader_4.gif)
-
-## efiXplorer + efiXloader in action
-
-* All `efiXplorer` analysis capabilities can be applied to the whole UEFI firmware image (instead of reverse-engineering each single executable in a separate IDA session)
-
-![loader_5.gif](https://github.com/binarly-io/efiXplorer/blob/master/pics/loader_5.gif)
-
-## SMI handlers identification within the whole firmware
-
-![loader_5.gif](https://github.com/binarly-io/efiXplorer/blob/master/pics/loader_7.gif)
-
-## Dependency graph between DXE drivers
-
-In conjunction with the loader, efiXplorer can build a dependency graph between DXE drivers based on protocols usage.
-
-![graph.png](https://github.com/binarly-io/efiXplorer/blob/master/pics/graph.png)
+After analysis efiXplorer saves the report in JSON format.
