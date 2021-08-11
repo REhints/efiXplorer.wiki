@@ -28,7 +28,6 @@ All `efiXplorer` analysis capabilities can be applied to the whole UEFI firmware
 
 ![loader_5.gif](img/loader_5.gif)
 
-<<<<<<< HEAD
 ### Dependency graph
 
 If you run `efiXplorer` analysis on whole firmware image opened with `efiXloader`, at the end of the analysis you will see a separate window with a graph of dependencies between DXE drivers.
@@ -38,9 +37,3 @@ If you run `efiXplorer` analysis on whole firmware image opened with `efiXloader
 ## Limitations
 
 - supports only 64-bit UEFI drivers
-=======
-## Limitations
-
-- only `x64` UEFI drivers is supported
-- only Windows operating system is supported
->>>>>>> 78e08a633c730326ff6245b034077fb7c8ccf0d2

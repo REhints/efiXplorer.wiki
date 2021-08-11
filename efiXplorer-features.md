@@ -65,4 +65,4 @@ At the end of the analysis, a chooser is displayed with the suspected vulnerabil
 
 ## Report in JSON format
 
-After analysis efiXplorer saves the report in JSON format.
+After analysis `efiXplorer` saves the report in JSON format.
