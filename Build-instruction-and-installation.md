@@ -1,5 +1,13 @@
 We try to make the build process for all supported platforms very simple, just use the build script to automate this process.
 
+## Repository cloning and submodules updates
+
+```
+git clone git@github.com:binarly-io/efiXplorer.git
+cd efiXplorer
+git submodule update --init --recursive
+```
+
 ## Build script
 
 ```
