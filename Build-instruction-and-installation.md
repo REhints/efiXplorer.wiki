@@ -18,14 +18,26 @@ Options:
   --help  Show this message and exit.
 
 Commands:
-  build-loader
-  build-plugin
+  build-everything  Build plugin (efiXplorer) and loader (efiXloader)
+  build-loader      Build efiXloader
+  build-plugin      Build efiXplorer plugin
 ```
 
 Example of build process:
 
 ```bash
-./build.py build-plugin "/path/to/idasdk"
+# build only efiXplorer binaries
+python3 build.py build-plugin --hexrays_sdk=/path/to/hexrays_sdk /path/to/idasdk
+```
+
+```bash
+# build only efiXloader binaries
+python3 build.py build-loader --hexrays_sdk=/path/to/hexrays_sdk /path/to/idasdk
+```
+
+```bash
+# build efiXplorer and efiXloader binaries
+python3 build.py build-everything --hexrays_sdk=/path/to/hexrays_sdk /path/to/idasdk
 ```
 
 ## Compilation with cmake
@@ -33,20 +45,8 @@ Example of build process:
 ### efiXplorer
 
 ```bash
-cd efiXplorer
-mkdir build
-cd build
-cmake .. -DIdaSdk_ROOT_DIR="/path/to/idasdk"
-cmake --build . --config Release
-```
-
-### efiXloader
-
-```bash
-cd efiXloader
-mkdir build
-cd build
-cmake .. -DIdaSdk_ROOT_DIR="/path/to/idasdk"
+mkdir build && cd build
+cmake .. -DIdaSdk_ROOT_DIR=/path/to/idasdk -DHexRaysSdk_ROOT_DIR=/path/to/hexrays_sdk
 cmake --build . --config Release
 ```
 
@@ -54,7 +54,7 @@ cmake --build . --config Release
 
 ### efiXplorer
 
-Copy compiled binaries of `efiXplorer` plugin and `guids` directory to `<IDA_DIR>/plugins`. Enjoy!
+Copy compiled binaries of `efiXplorer` plugin and `guids` directory to `<IDA_DIR>/plugins`.
 
 ## efiXloader
 
