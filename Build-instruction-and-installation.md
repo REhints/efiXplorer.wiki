@@ -32,7 +32,7 @@ python3 build.py build-plugin --hexrays_sdk=/path/to/hexrays_sdk /path/to/idasdk
 
 ```bash
 # build only efiXloader binaries
-python3 build.py build-loader --hexrays_sdk=/path/to/hexrays_sdk /path/to/idasdk
+python3 build.py build-loader /path/to/idasdk
 ```
 
 ```bash
