@@ -42,13 +42,13 @@ python3 build.py build-everything --hexrays_sdk=/path/to/hexrays_sdk /path/to/id
 
 ## Compilation with cmake
 
-### efiXplorer
-
 ```bash
 mkdir build && cd build
 cmake .. -DIdaSdk_ROOT_DIR=/path/to/idasdk -DHexRaysSdk_ROOT_DIR=/path/to/hexrays_sdk
 cmake --build . --config Release
 ```
+
+You can also check how it's done in [build workflow](https://github.com/binarly-io/efiXplorer/blob/master/.github/workflows/ci-build.yml).
 
 ## Installation
 
