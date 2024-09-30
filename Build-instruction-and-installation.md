@@ -56,6 +56,12 @@ You can also check how it's done in [build workflow](https://github.com/binarly-
 
 Copy compiled binaries of `efiXplorer` plugin and `guids` directory to `<IDA_DIR>/plugins`.
 
+When installing efiXplorer for IDA 9.0, only one library file should be used, e.g.:
+
+```bash
+ln -s $(pwd)/efiXplorer/build/efiXplorer64.dylib ~/.idapro/plugins/efiXplorer.dylib
+```
+
 ## efiXloader
 
 Copy `builds/efiXloader64.dll` to `<IDA_DIR>/loaders`.
