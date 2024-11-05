@@ -50,17 +50,19 @@ cmake --build . --config Release
 
 You can also check how it's done in [build workflow](https://github.com/binarly-io/efiXplorer/blob/master/.github/workflows/ci-build.yml).
 
+> [!NOTE]  
+> In the case of `idasdk90` (beta 4 and above), `hexrays.hpp` is in `idasdk90/include`,
+> so `/path/to/hexrays_sdk` should be the same as `/path/to/idasdk`.
+
 ## Installation
 
 ### efiXplorer
 
 Copy compiled binaries of `efiXplorer` plugin and `guids` directory to `<IDA_DIR>/plugins`.
 
-When installing efiXplorer for IDA 9.0, only one library file should be used, e.g.:
-
-```bash
-ln -s $(pwd)/efiXplorer/build/efiXplorer64.dylib ~/.idapro/plugins/efiXplorer.dylib
-```
+> [!NOTE]
+> When installing efiXplorer for IDA 9.0, only one library file should be used, e.g.:
+> `ln -s $(pwd)/efiXplorer/build/efiXplorer64.dylib ~/.idapro/plugins/efiXplorer.dylib`
 
 ## efiXloader
 

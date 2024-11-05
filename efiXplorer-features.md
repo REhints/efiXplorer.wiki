@@ -1,18 +1,18 @@
 # Features summary table
 
-| Feature name | 32-bit | 64-bit |
-| --- | --- | --- |
-| Boot Services | + | + |
-| Runtime Services | + | + |
-| SMM services | - | + |
-| PEI Services | + | - |
-| Protocols | + | + |
-| GUIDS | + | + |
-| Applying types for local variables | + | + |
-| Vulnerabilities scanner | + | + |
-| Report in JSON format | + | + |
-| Loader | - | + |
-| Dependency graph | - | + |
+| Feature name                       | 32-bit | 64-bit |
+| ---------------------------------- | ------ | ------ |
+| Boot Services                      | +      | +      |
+| Runtime Services                   | +      | +      |
+| SMM services                       | -      | +      |
+| PEI Services                       | +      | -      |
+| Protocols                          | +      | +      |
+| GUIDS                              | +      | +      |
+| Applying types for local variables | +      | +      |
+| Vulnerabilities scanner            | +      | +      |
+| Report in JSON format              | +      | +      |
+| Loader                             | -      | +      |
+| Dependency graph                   | -      | +      |
 
 ## Identify available Boot Services automatically
 
@@ -58,8 +58,8 @@ This feature works only in conjunction with a HexRays decompiler. If you don't h
 
 `efiXplorer` scans drivers for the following types of vulnerabilities:
 
-* SMM callouts
-* OOB Write via wrong `GetVariable` usage (in PEI, DXE and SMM drivers)
+- SMM callouts
+- OOB Write via wrong `GetVariable` usage (in PEI, DXE and SMM drivers)
 
 At the end of the analysis, a chooser is displayed with the suspected vulnerabilities.
 
