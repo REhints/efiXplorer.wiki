@@ -43,14 +43,13 @@ python3 build.py build-everything --hexrays_sdk=/path/to/hexrays_sdk /path/to/id
 ## Compilation with cmake
 
 ```bash
-mkdir build && cd build
-cmake .. -DIdaSdk_ROOT_DIR=/path/to/idasdk -DHexRaysSdk_ROOT_DIR=/path/to/hexrays_sdk
-cmake --build . --config Release
+cmake -S . -B build -DIdaSdk_DIR=idasdk/src -DHexRaysSdk_ROOT_DIR=idasdk/src
+cmake --build build --config Release
 ```
 
 You can also check how it's done in [build workflow](https://github.com/binarly-io/efiXplorer/blob/master/.github/workflows/ci-build.yml).
 
-> [!NOTE]  
+> [!NOTE]
 > In the case of `idasdk90` (beta 4 and above), `hexrays.hpp` is in `idasdk90/include`,
 > so `/path/to/hexrays_sdk` should be the same as `/path/to/idasdk`.
 
