@@ -5,7 +5,7 @@ We try to make the build process for all supported platforms very simple, just u
 ```
 git clone git@github.com:binarly-io/efiXplorer.git
 cd efiXplorer
-git submodule update --init --recursive
+git submodule update --init
 ```
 
 ## Build script
@@ -18,36 +18,34 @@ Options:
   --help  Show this message and exit.
 
 Commands:
-  build-everything  Build plugin (efiXplorer) and loader (efiXloader)
-  build-loader      Build efiXloader
-  build-plugin      Build efiXplorer plugin
+  build-all     Build plugin and loader.
+  build-loader  Build loader.
+  build-plugin  Build plugin.
 ```
 
 Example of build process:
 
 ```bash
-# build only efiXplorer binaries
-python3 build.py build-plugin --hexrays_sdk=/path/to/hexrays_sdk /path/to/idasdk
+# build only plugin
+./build.py build-plugin third_party/idasdk/src
 ```
 
 ```bash
-# build only efiXloader binaries
-python3 build.py build-loader /path/to/idasdk
+# build only loader
+./build.py build-loader third_party/idasdk/src
 ```
 
 ```bash
-# build efiXplorer and efiXloader binaries
-python3 build.py build-everything --hexrays_sdk=/path/to/hexrays_sdk /path/to/idasdk
+# build plugin and loader
+./build.py build-all third_party/idasdk/src
 ```
 
 ## Compilation with cmake
 
 ```bash
-cmake -S . -B build -DIdaSdk_DIR=idasdk/src -DHexRaysSdk_ROOT_DIR=idasdk/src
+cmake -S . -B build -DIdaSdk_DIR=third_party/idasdk/src -DHexRaysSdk_ROOT_DIR=third_party/idasdk/src
 cmake --build build --config Release
 ```
-
-You can also check how it's done in [build workflow](https://github.com/binarly-io/efiXplorer/blob/master/.github/workflows/ci-build.yml).
 
 > [!NOTE]
 > In the case of `idasdk90` (beta 4 and above), `hexrays.hpp` is in `idasdk90/include`,
@@ -55,14 +53,15 @@ You can also check how it's done in [build workflow](https://github.com/binarly-
 
 ## Installation
 
-### efiXplorer
-
-Copy compiled binaries of `efiXplorer` plugin and `guids` directory to `<IDA_DIR>/plugins`.
+- copy compiled binaries of `efiXplorer` and `guids` directory to `<ida-dir>/plugins`
+- copy compiled binaries of `efiXloader` to `<ida-dir>/loaders`
 
 > [!NOTE]
 > When installing efiXplorer for IDA 9.0, only one library file should be used, e.g.:
 > `ln -s $(pwd)/efiXplorer/build/efiXplorer64.dylib ~/.idapro/plugins/efiXplorer.dylib`
 
-## efiXloader
+Alternatively, it can be installed with [ida-hcli](https://github.com/HexRaysSA/ida-hcli):
 
-Copy `builds/efiXloader64.dll` to `<IDA_DIR>/loaders`.
+```bash
+hcli plugin install https://github.com/rehints/efixplorer
+```
